@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Love ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial;
+    overflow: hidden;
+    background: linear-gradient(to right, #ff4e50, #fc913a);
+    color: white;
+    text-align: center;
+}
+
+/* Center content */
+.center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* Buttons */
+button {
+    padding: 12px 25px;
+    font-size: 18px;
+    border: none;
+    border-radius: 25px;
+    margin: 10px;
+    cursor: pointer;
+}
+
+/* Glow title */
+#page1 h1 {
+    font-size: 60px;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px #fff, 0 0 20px pink; }
+    to { text-shadow: 0 0 20px #fff, 0 0 40px red; }
+}
+
+/* Stickers */
+.sticker {
+    position: absolute;
+    font-size: 25px;
+    animation: float 6s linear infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh); opacity: 1; }
+    100% { transform: translateY(-10vh); opacity: 0; }
+}
+
+/* No button */
+#no {
+    position: absolute;
+    background: black;
+    color: white;
+}
+
+/* Game hearts */
+.heart {
+    position: absolute;
+    font-size: 25px;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 MUSIC -->
+<iframe width="0" height="0"
+src="https://www.youtube.com/embed/nyuo9-OjNNg?autoplay=1&loop=1&playlist=nyuo9-OjNNg"
+allow="autoplay">
+</iframe>
+
+<!-- ❤️ PAGE 1 -->
+<div id="page1" class="center">
+    <h1>❤️ I Love You ❤️</h1>
+    <p>You are my everything 💖</p>
+    <p>– From Praduman 💌</p>
+    <button onclick="goToQuestion()">Click Me 💌</button>
+</div>
+
+<!-- 💌 PAGE 2 -->
+<div id="page2" class="center" style="display:none;">
+    <h1>Do you love me? ❤️</h1>
+    <button onclick="startGame()">Yes 💖</button>
+    <button id="no" onmouseover="moveNo()">No 😢</button>
+</div>
+
+<!-- 🎮 GAME -->
+<div id="game" style="display:none;">
+    <h1>Catch the Hearts 💖</h1>
+    <p>Score: <span id="score">0</span></p>
+</div>
+
+<script>
+
+/* Switch page */
+function goToQuestion() {
+    document.getElementById("page1").style.display = "none";
+    document.getElementById("page2").style.display = "block";
+}
+
+/* No button runs */
+function moveNo() {
+    const noBtn = document.getElementById("no");
+    const x = Math.random() * window.innerWidth;
+    const y = Math.random() * window.innerHeight;
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+
+/* Start game */
+function startGame() {
+    document.getElementById("page2").style.display = "none";
+    document.getElementById("game").style.display = "block";
+    setInterval(createHeart, 800);
+}
+
+/* Game logic */
+let score = 0;
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💖";
+
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.top = Math.random() * window.innerHeight + "px";
+
+    heart.onclick = function() {
+        score++;
+        document.getElementById("score").innerText = score;
+        heart.remove();
+
+        if (score >= 10) {
+            winGame();
+        }
+    };
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 3000);
+}
+
+/* 🔐 PASSWORD PAGE */
+function winGame() {
+    document.body.innerHTML = `
+        <div style="margin-top:20%; text-align:center;">
+            <h1>🔐 Enter the Secret Password 💖</h1>
+            <input type="password" id="pass" placeholder="Enter password"
+            style="padding:10px; font-size:18px; border-radius:10px; border:none;">
+            <br><br>
+            <button onclick="checkPassword()"
+            style="padding:10px 20px; font-size:18px; border-radius:20px; border:none;">
+            Unlock ❤️
+            </button>
+            <p id="error" style="color:yellow;"></p>
+        </div>
+    `;
+}
+
+/* Check password */
+function checkPassword() {
+    const correctPassword = "i love you";
+    const userPass = document.getElementById("pass").value;
+
+    if (userPass === correctPassword) {
+        document.body.innerHTML = "<h1 style='margin-top:20%;'>💖 I Love You Forever ❤️<br>– Praduman 💍</h1>";
+    } else {
+        document.getElementById("error").innerText = "Wrong password 😢 Try again!";
+    }
+}
+
+/* Stickers */
+const stickers = ["❤️","💖","💘","💝","😍","😘","💕"];
+
+function createSticker() {
+    const sticker = document.createElement("div");
+    sticker.classList.add("sticker");
+    sticker.innerHTML = stickers[Math.floor(Math.random()*stickers.length)];
+    sticker.style.left = Math.random()*100 + "vw";
+    sticker.style.fontSize = Math.random()*20 + 20 + "px";
+    document.body.appendChild(sticker);
+
+    setTimeout(()=>{ sticker.remove(); }, 6000);
+}
+
+setInterval(createSticker, 300);
+
+</script>
+
+</body>
+</html>
